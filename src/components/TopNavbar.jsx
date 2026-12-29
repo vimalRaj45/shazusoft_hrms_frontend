@@ -11,6 +11,7 @@ import {
   Chip,
   Tooltip,
   Badge,
+  Button,
   ListItemIcon,
   Divider
 } from '@mui/material';
@@ -28,7 +29,8 @@ import {
   Notifications as NotificationsIcon,
   HelpOutline as HelpOutlineIcon,
   Refresh as RefreshIcon,
-  Terminal as TerminalIcon
+  Terminal as TerminalIcon,
+  OpenInNew as OpenInNewIcon
 } from '@mui/icons-material';
 import { format } from 'date-fns';
 import { useAuth } from '../context/AuthContext';
@@ -306,6 +308,44 @@ export default function TopNavbar({
         {/* Right Side: Theme Toggle + Push Notification Bell + User Profile */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, flexShrink: 0 }}>
 
+          {/* External Link: Login — Shazusoft Orders */}
+          <Tooltip title="Login — Shazusoft Orders" placement="bottom" arrow>
+            <Button
+              component="a"
+              href="https://shazusoftorders.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              size="small"
+              variant="outlined"
+              endIcon={<OpenInNewIcon sx={{ fontSize: '14px !important' }} />}
+              sx={{
+                display: { xs: 'none', sm: 'inline-flex' },
+                textTransform: 'none',
+                fontWeight: 700,
+                fontSize: 12.5,
+                borderRadius: '8px',
+                px: 1.4,
+                py: 0.55,
+                whiteSpace: 'nowrap',
+                borderColor: 'divider',
+                color: 'primary.main',
+                bgcolor: '#f8fafc',
+                transition: 'all 0.15s ease',
+                '&:hover': {
+                  bgcolor: '#eef2ff',
+                  borderColor: 'primary.main'
+                }
+              }}
+            >
+              <Box component="span" sx={{ display: { xs: 'none', lg: 'inline' } }}>
+                Login — Shazusoft Orders
+              </Box>
+              <Box component="span" sx={{ display: { xs: 'inline', lg: 'none' } }}>
+                Orders
+              </Box>
+            </Button>
+          </Tooltip>
+
           {/* Quick Refresh Page Button (Hidden on tiny mobile to preserve profile icon space) */}
           <Tooltip title="Refresh Application Data (F5 / Reload)" placement="bottom" arrow>
             <IconButton
@@ -474,6 +514,18 @@ export default function TopNavbar({
               System Guide & Features
             </MenuItem>
 
+
+            <MenuItem
+              component="a"
+              href="https://shazusoftorders.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleCloseMenu}
+              sx={{ fontWeight: 700, fontSize: 13, py: 1.2, color: 'text.primary' }}
+            >
+              <OpenInNewIcon fontSize="small" sx={{ mr: 1.2, color: 'primary.main' }} />
+              Login — Shazusoft Orders
+            </MenuItem>
 
             <MenuItem onClick={handleLogout} sx={{ color: '#dc2626', fontWeight: 700, fontSize: 13, py: 1.2 }}>
               <LogoutIcon fontSize="small" sx={{ mr: 1.2 }} />
