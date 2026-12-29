@@ -308,7 +308,7 @@ export default function TopNavbar({
         {/* Right Side: Theme Toggle + Push Notification Bell + User Profile */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.5, sm: 1 }, flexShrink: 0 }}>
 
-          {/* External Link: Login — Shazusoft Orders */}
+          {/* External Link: Login — Shazusoft Orders (Desktop/Tablet) */}
           <Tooltip title="Login — Shazusoft Orders" placement="bottom" arrow>
             <Button
               component="a"
@@ -344,6 +344,30 @@ export default function TopNavbar({
                 Orders
               </Box>
             </Button>
+          </Tooltip>
+
+          {/* External Link: Login — Shazusoft Orders (Mobile compact button) */}
+          <Tooltip title="Login — Shazusoft Orders" placement="bottom" arrow>
+            <IconButton
+              component="a"
+              href="https://shazusoftorders.pages.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Login — Shazusoft Orders"
+              sx={{
+                display: { xs: 'inline-flex', sm: 'none' },
+                color: 'primary.main',
+                bgcolor: '#f8fafc',
+                border: '1px solid',
+                borderColor: 'divider',
+                borderRadius: '8px',
+                p: 0.55,
+                transition: 'all 0.15s ease',
+                '&:hover': { bgcolor: '#eef2ff', borderColor: 'primary.main' }
+              }}
+            >
+              <OpenInNewIcon sx={{ fontSize: 18 }} />
+            </IconButton>
           </Tooltip>
 
           {/* Quick Refresh Page Button (Hidden on tiny mobile to preserve profile icon space) */}

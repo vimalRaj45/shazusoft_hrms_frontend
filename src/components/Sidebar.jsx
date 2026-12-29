@@ -33,7 +33,8 @@ import {
   PublishedWithChanges as RegularizeIcon,
   CalendarMonthOutlined as CalendarIcon,
   PaymentsOutlined as PayrollIcon,
-  CampaignOutlined as MemoIcon
+  CampaignOutlined as MemoIcon,
+  OpenInNew as OpenInNewIcon
 } from '@mui/icons-material';
 import { useAuth } from '../context/AuthContext';
 
@@ -285,6 +286,77 @@ export default function Sidebar({
             {renderNavItem('dashboard', isAdmin ? 'Management Board' : 'Dashboard', DashboardIcon)}
             {renderNavItem('profile', 'My Profile', ProfileIcon)}
             {renderNavItem('system-guide', 'System Guide & Features', GuideIcon, '2026')}
+            {isCollapsed ? (
+              <Tooltip title="Login — Shazusoft Orders" placement="right" arrow>
+                <ListItemButton
+                  component="a"
+                  href="https://shazusoftorders.pages.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => { if (onCloseMobile) onCloseMobile(); }}
+                  sx={{
+                    py: 0.9,
+                    px: 1,
+                    mb: 0.5,
+                    borderRadius: '8px',
+                    color: '#475569',
+                    justifyContent: 'center',
+                    transition: 'all 0.15s ease-in-out',
+                    '&:hover': { bgcolor: '#eef2ff', color: 'primary.main' }
+                  }}
+                >
+                  <ListItemIcon sx={{ minWidth: 'unset', justifyContent: 'center', color: 'primary.main' }}>
+                    <OpenInNewIcon fontSize="small" />
+                  </ListItemIcon>
+                </ListItemButton>
+              </Tooltip>
+            ) : (
+              <ListItemButton
+                component="a"
+                href="https://shazusoftorders.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => { if (onCloseMobile) onCloseMobile(); }}
+                sx={{
+                  py: 0.9,
+                  px: 1.5,
+                  mb: 0.5,
+                  borderRadius: '8px',
+                  color: '#475569',
+                  justifyContent: 'flex-start',
+                  transition: 'all 0.15s ease-in-out',
+                  '&:hover': { bgcolor: '#eef2ff', color: 'primary.main' }
+                }}
+              >
+                <ListItemIcon sx={{ minWidth: 30, justifyContent: 'center', color: 'primary.main' }}>
+                  <OpenInNewIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText
+                  primary="Shazusoft Orders"
+                  primaryTypographyProps={{
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis'
+                  }}
+                />
+                <Chip
+                  label="Login"
+                  size="small"
+                  sx={{
+                    height: 18,
+                    fontSize: 9,
+                    fontWeight: 800,
+                    bgcolor: '#eef2ff',
+                    color: 'primary.main',
+                    borderRadius: '6px',
+                    ml: 0.5,
+                    flexShrink: 0
+                  }}
+                />
+              </ListItemButton>
+            )}
           </List>
 
           {/* Category 2: STAFF PORTAL / TEAM WORKFLOW */}
